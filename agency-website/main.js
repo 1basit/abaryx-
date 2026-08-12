@@ -8,10 +8,33 @@
     // ==========================================
     const progressBar = document.getElementById('scroll-progress');
     if (progressBar) {
+      // Two things made this expensive on every scroll event:
+      // reading scrollHeight forced a synchronous layout, and writing width
+      // re-laid-out the bar each frame. Now the height is cached (recomputed
+      // only when the document can actually change size) and the bar is
+      // driven by scaleX, which the compositor handles without layout or
+      // paint. Work is also coalesced to one rAF per frame, since scroll
+      // events can fire more often than the display refreshes.
+      let docHeight = 0;
+      let ticking = false;
+
+      const measure = () => {
+        docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      };
+      const paint = () => {
+        ticking = false;
+        if (docHeight > 0) {
+          progressBar.style.transform = 'scaleX(' + (window.scrollY / docHeight) + ')';
+        }
+      };
+
+      measure();
       window.addEventListener('scroll', () => {
-        const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        if (h > 0) progressBar.style.width = ((window.scrollY / h) * 100) + '%';
+        if (!ticking) { ticking = true; requestAnimationFrame(paint); }
       }, { passive: true });
+      window.addEventListener('resize', () => { measure(); paint(); }, { passive: true });
+      // Late-loading fonts and images change document height after load.
+      window.addEventListener('load', () => { measure(); paint(); });
     }
 
     // ==========================================
@@ -190,33 +213,13 @@
       return inners;
     }
 
-    // Hero heading — animates immediately on load (first one only, it's above the fold)
+    // The hero entrance is CSS-only (see "Hero entrance" in styles.css).
+    // It used to run here through GSAP, which meant the largest text on the
+    // page rendered, then got hidden again once a 41KB library finished
+    // parsing, then animated back in — a visible flash and a moving LCP
+    // element. CSS keyframes start at first paint instead, so nothing about
+    // the hero depends on JavaScript arriving.
     const heroHeading = document.querySelector('.hero-wrapper .hero-heading[data-split]');
-    if (heroHeading) {
-      const inners = splitHeading(heroHeading);
-      if (gsapReady) {
-        gsap.set(inners, { yPercent: 110, opacity: 0 });
-        gsap.to(inners, { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.05, ease: 'power3.out', delay: 0.2 });
-      } else {
-        inners.forEach(i => { i.style.transform = 'translateY(0)'; i.style.opacity = '1'; });
-      }
-    }
-    const heroSubtext = document.querySelector('.hero-wrapper .hero-subtext[data-split-fade]');
-    if (heroSubtext && gsapReady) {
-      gsap.from(heroSubtext, { opacity: 0, y: 16, duration: 0.8, delay: 0.7, ease: 'power2.out' });
-    }
-    const heroActions = document.querySelector('.hero-wrapper .hero-actions');
-    if (heroActions && gsapReady) {
-      gsap.from(heroActions, { opacity: 0, y: 16, duration: 0.8, delay: 0.9, ease: 'power2.out' });
-    }
-    const heroFloats = document.querySelectorAll('.hero-wrapper .float-card');
-    if (heroFloats.length && gsapReady) {
-      gsap.from(heroFloats, { opacity: 0, y: 30, duration: 0.7, delay: 1.1, stagger: 0.12, ease: 'power3.out' });
-    }
-    const eyebrowHero = document.querySelector('.hero-wrapper .eyebrow');
-    if (eyebrowHero && gsapReady) {
-      gsap.from(eyebrowHero, { opacity: 0, y: -10, duration: 0.6, ease: 'power2.out' });
-    }
 
     // All other split headings — reveal once on scroll
     document.querySelectorAll('[data-split]').forEach(el => {
@@ -226,7 +229,13 @@
         gsap.set(inners, { yPercent: 110, opacity: 0 });
         gsap.to(inners, {
           yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.04, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+          scrollTrigger: {
+            trigger: el, start: 'top 88%', once: true,
+            // will-change is granted for the duration of the tween only, so
+            // headings do not each hold a GPU layer for the whole session.
+            onEnter: () => el.classList.add('is-animating')
+          },
+          onComplete: () => el.classList.remove('is-animating')
         });
       } else {
         inners.forEach(i => { i.style.transform = 'translateY(0)'; i.style.opacity = '1'; });
@@ -379,33 +388,53 @@
         return; // leave the plain link behaviour rather than a broken modal
       }
 
-      if (typeof window.Cal !== 'function') return; // loader missing -> href fallback
+      // ── Deferred until the visitor shows intent ──────────────────
+      // Calling Cal() is what makes the loader fetch app.cal.com/embed.js,
+      // which measured ~1.6s and ran on EVERY page view even though only a
+      // small share of visitors ever book. It is now primed on first hover,
+      // focus or touch of a booking trigger — all of which precede the
+      // click — so the modal is ready by the time it is wanted and the
+      // request never touches initial load. If someone clicks faster than
+      // the script loads, the anchor's href still opens the booking page,
+      // which is the same fallback that already covered a blocked script.
+      let calPrimed = false;
+      function primeCal() {
+        if (calPrimed) return;
+        calPrimed = true;
+        if (typeof window.Cal !== 'function') return; // loader missing -> href fallback
 
-      // Brand the overlay so it reads as part of the site rather than a
-      // third-party popup. Cal resolves these against its own tokens.
-      window.Cal('init', NAMESPACE, { origin: 'https://app.cal.com' });
-      window.Cal.ns[NAMESPACE]('ui', {
-        theme: 'dark',
-        hideEventTypeDetails: false,
-        layout: 'month_view',
-        cssVarsPerTheme: {
-          dark: {
-            'cal-brand': '#F4B044',
-            'cal-bg': '#16303F',
-            'cal-bg-emphasis': '#1E3D52'
-          }
-        }
-      });
-
-      // Cal binds these attributes via delegation, so setting them here
-      // (after init) is fine and keeps the markup free of the link.
-      triggers.forEach((el) => {
-        el.setAttribute('data-cal-link', CAL_LINK);
-        el.setAttribute('data-cal-namespace', NAMESPACE);
-        el.setAttribute('data-cal-config', JSON.stringify({
+        // Brand the overlay so it reads as part of the site rather than a
+        // third-party popup. Cal resolves these against its own tokens.
+        window.Cal('init', NAMESPACE, { origin: 'https://app.cal.com' });
+        window.Cal.ns[NAMESPACE]('ui', {
+          theme: 'dark',
+          hideEventTypeDetails: false,
           layout: 'month_view',
-          useSlotsViewOnSmallScreen: 'true'
-        }));
+          cssVarsPerTheme: {
+            dark: {
+              'cal-brand': '#F4B044',
+              'cal-bg': '#16303F',
+              'cal-bg-emphasis': '#1E3D52'
+            }
+          }
+        });
+
+        // Cal binds these attributes via delegation, so setting them here
+        // (after init) is fine and keeps the markup free of the link.
+        triggers.forEach((el) => {
+          el.setAttribute('data-cal-link', CAL_LINK);
+          el.setAttribute('data-cal-namespace', NAMESPACE);
+          el.setAttribute('data-cal-config', JSON.stringify({
+            layout: 'month_view',
+            useSlotsViewOnSmallScreen: 'true'
+          }));
+        });
+      }
+
+      triggers.forEach((el) => {
+        ['pointerenter', 'focus', 'touchstart'].forEach((evt) => {
+          el.addEventListener(evt, primeCal, { once: true, passive: true });
+        });
       });
     })();
 

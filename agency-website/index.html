@@ -30,10 +30,29 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="styles.css?v=47">
+  <script>
+    /* Enables the hero entrance only when the document is actually visible.
+       Animation clocks are frozen while a tab is hidden, so gating the
+       hidden start-state on this is what stops a background-tab load from
+       showing a blank hero. No JS, or JS disabled => content just shows. */
+    (function () {
+      var d = document.documentElement;
+      if (document.visibilityState === 'visible') { d.setAttribute('data-hero', 'in'); return; }
+      document.addEventListener('visibilitychange', function h() {
+        if (document.visibilityState === 'visible') {
+          d.setAttribute('data-hero', 'in');
+          document.removeEventListener('visibilitychange', h);
+        }
+      });
+    })();
+  </script>
+  <link rel="preload" as="style" href="styles.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=48">
 
   <!-- Cal.com embed loader (official snippet). The booking link itself is
        configured in ONE place — see CAL_LINK in main.js. If this script
@@ -76,7 +95,7 @@
 
       <nav class="floating-nav" id="main-nav">
         <a href="#home" class="floating-nav-logo">
-          <img src="logo-mark.png" alt="abaryx" class="logo-icon">
+          <img src="logo-mark.png" alt="abaryx" class="logo-icon" width="401" height="132" fetchpriority="high" decoding="async">
         </a>
         <div class="floating-nav-links">
           <a href="#about">About</a>
@@ -579,7 +598,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#home" class="footer-logo">
-            <img src="logo-mark.png" alt="abaryx" class="logo-icon">
+            <img src="logo-mark.png" alt="abaryx" class="logo-icon" width="401" height="132" loading="lazy" decoding="async">
           </a>
           <p>Intelligent software architecture for ambitious global brands.</p>
         </div>
@@ -613,10 +632,10 @@
   </footer>
 
   <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
 
   <!-- Main JS -->
-  <script src="main.js?v=34" defer></script>
+  <script src="main.js?v=35" defer></script>
 </body>
 </html>
