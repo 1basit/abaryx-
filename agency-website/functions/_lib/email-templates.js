@@ -17,7 +17,7 @@ const VALUE_STYLE = 'font-size:15px;line-height:1.6;color:#1a1a1a;margin:0;';
 const SECTION_DIVIDER = '<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;">';
 
 export function ownerEmailHtml(body, submittedAt) {
-  const servicesHtml = body.services.map(s => `<span style="display:inline-block;background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:0 6px 6px 0;">${escapeHtml(s)}</span>`).join('');
+  const servicesHtml = body.services.map(s => `<span style="display:inline-block;background:#FDF4E3;color:#8A5A0B;border:1px solid #F0D9A8;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:0 6px 6px 0;">${escapeHtml(s)}</span>`).join('');
 
   return `
   <div style="${EMAIL_WRAP_STYLE}">
@@ -59,7 +59,7 @@ export function ownerEmailHtml(body, submittedAt) {
     <div style="${LABEL_STYLE}">Contact</div>
     <p style="${VALUE_STYLE}">
       ${escapeHtml(body.fullName)}<br>
-      <a href="mailto:${escapeHtml(body.email)}" style="color:#15803d;">${escapeHtml(body.email)}</a><br>
+      <a href="mailto:${escapeHtml(body.email)}" style="color:#8A5A0B;">${escapeHtml(body.email)}</a><br>
       ${escapeHtml(body.phone) || 'No phone provided'}<br>
       ${escapeHtml(body.country) || ''}<br>
       Prefers: ${escapeHtml(body.contactMethod) || 'Email'}

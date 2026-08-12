@@ -390,9 +390,9 @@
         layout: 'month_view',
         cssVarsPerTheme: {
           dark: {
-            'cal-brand': '#4ADE80',
-            'cal-bg': '#132820',
-            'cal-bg-emphasis': '#17332A'
+            'cal-brand': '#F4B044',
+            'cal-bg': '#16303F',
+            'cal-bg-emphasis': '#1E3D52'
           }
         }
       });

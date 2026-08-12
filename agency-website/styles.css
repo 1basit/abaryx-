@@ -13,21 +13,35 @@ html {
 }
 
 :root {
-  --ink: #F5F5F4;
-  --ink-soft: #A1A1AA;
-  --muted: #8A8A93;
-  --bg: #08120F;
-  --bg-2: #10211C;
-  --surface: #132820;
-  --surface-2: #17332A;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-soft: rgba(255, 255, 255, 0.06);
-  --accent: #4ADE80;
-  --accent-hover: #6EE7A0;
-  --accent-soft: rgba(74, 222, 128, 0.08);
-  --accent-line: rgba(74, 222, 128, 0.2);
-  --on-dark: #F5F5F4;
-  --on-dark-muted: rgba(245, 245, 244, 0.6);
+  /* Palette — Dark Blue foundation, Warm Gold accent, Burnt Orange highlight,
+     Light Slate Blue for supporting text. The four brand colors can't cover a
+     full dark UI on their own, so the surfaces are a ramp built on Dark Blue's
+     own hue (204°): page base sits below #112532 so cards read as raised.
+     Contrast is verified against WCAG AA — see --accent-2 note below. */
+  --ink: #EEF4F8;          /* 16.5:1 on --bg */
+  --ink-soft: #A9C0CE;     /*  9.7:1 — body copy */
+  --muted: #88A5B7;        /* Light Slate Blue, 7.1:1 — supporting text */
+  --bg: #0B161E;           /* deepest navy — page base */
+  --bg-2: #112532;         /* Dark Blue — alternating sections */
+  --surface: #16303F;      /* cards */
+  --surface-2: #1E3D52;    /* raised / hover */
+  /* Borders tinted with Light Slate Blue rather than plain white — keeps edges
+     in-palette instead of reading as grey haze over navy. */
+  --border: rgba(136, 165, 183, 0.16);
+  --border-soft: rgba(136, 165, 183, 0.1);
+  --accent: #F4B044;       /* Warm Gold — primary accent, 9.7:1 as text */
+  --accent-hover: #FFC46A;
+  --accent-soft: rgba(244, 176, 68, 0.08);
+  --accent-line: rgba(244, 176, 68, 0.22);
+  /* Burnt Orange is a FILL colour only. As text it lands at 4.0:1 on --surface,
+     under the 4.5 AA floor, so it is used for shapes, glows and gradients. */
+  --accent-2: #E0680E;
+  --accent-2-hover: #FF7D22;
+  --accent-2-soft: rgba(224, 104, 14, 0.1);
+  /* Dark Blue reads on both accents (8.4:1 on gold, 4.6:1 on orange). */
+  --on-accent: #112532;
+  --on-dark: #EEF4F8;
+  --on-dark-muted: rgba(238, 244, 248, 0.62);
   --radius-lg: 32px;
   --radius-md: 24px;
   --radius-sm: 16px;
@@ -93,7 +107,7 @@ em { font-style: italic; }
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
   z-index: 2000;
   transition: width 0.1s ease-out;
 }
@@ -187,7 +201,7 @@ em { font-style: italic; }
 .btn-dark,
 .btn-light {
   background: var(--accent);
-  color: #08120F;
+  color: var(--on-accent);
 }
 .btn-dark:hover,
 .btn-light:hover { background: var(--accent-hover); transform: translateY(-2px); }
@@ -196,10 +210,10 @@ em { font-style: italic; }
 .btn-ghost-light {
   background: transparent;
   color: var(--on-dark);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(136, 165, 183, 0.1);
 }
 .btn-outline:hover,
-.btn-ghost-light:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.18); transform: translateY(-2px); }
+.btn-ghost-light:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(136, 165, 183, 0.18); transform: translateY(-2px); }
 
 /* ============================================
    FLOATING NAV
@@ -219,9 +233,10 @@ em { font-style: italic; }
   border-radius: var(--radius-lg);
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 30%, rgba(74, 222, 128, 0.22), transparent 55%),
-    radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.08), transparent 45%),
-    #08120F;
+    radial-gradient(circle at 50% 28%, rgba(244, 176, 68, 0.1), transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(136, 165, 183, 0.08), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(224, 104, 14, 0.08), transparent 45%),
+    linear-gradient(160deg, #12283A 0%, #0D1D29 55%, #0A151D 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -243,7 +258,7 @@ em { font-style: italic; }
   height: 380px;
   top: -140px;
   right: 6%;
-  background: rgba(34, 197, 94, 0.3);
+  background: rgba(224, 104, 14, 0.3);
   filter: blur(95px);
 }
 
@@ -252,7 +267,7 @@ em { font-style: italic; }
   height: 240px;
   bottom: 10%;
   left: -70px;
-  background: rgba(74, 222, 128, 0.22);
+  background: rgba(244, 176, 68, 0.22);
   filter: blur(75px);
 }
 
@@ -265,10 +280,10 @@ em { font-style: italic; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background: rgba(15, 28, 24, 0.75);
+  background: rgba(17, 37, 50, 0.75);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(136, 165, 183, 0.06);
   border-radius: 999px;
   padding: 0.6rem 0.6rem 0.6rem 1.35rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
@@ -344,7 +359,7 @@ em { font-style: italic; }
 .nav-mobile {
   position: fixed;
   inset: 0;
-  background: rgba(8, 18, 15, 0.98);
+  background: rgba(11, 22, 30, 0.98);
   backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
@@ -372,7 +387,7 @@ em { font-style: italic; }
   margin-top: 0.5rem;
   padding: 0.9rem 2.2rem;
   background: var(--accent);
-  color: #08120F;
+  color: var(--on-accent);
   border-radius: 999px;
   font-weight: 700;
 }
@@ -494,8 +509,8 @@ em { font-style: italic; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #16c47f;
-  box-shadow: 0 0 8px rgba(22, 196, 127, 0.6);
+  background: #F4B044;
+  box-shadow: 0 0 8px rgba(244, 176, 68, 0.6);
   flex-shrink: 0;
 }
 
@@ -521,9 +536,9 @@ em { font-style: italic; }
   height: clamp(460px, 56vw, 620px);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 20% 30%, rgba(74, 222, 128, 0.16), transparent 55%),
-    radial-gradient(circle at 80% 70%, rgba(34, 197, 94, 0.1), transparent 55%),
-    linear-gradient(150deg, #08120F, #10211C 60%, #08120F);
+    radial-gradient(circle at 20% 30%, rgba(244, 176, 68, 0.1), transparent 52%),
+    radial-gradient(circle at 80% 70%, rgba(224, 104, 14, 0.07), transparent 52%),
+    linear-gradient(150deg, #12283A, #163041 60%, #0D1D29);
   overflow: hidden;
 }
 
@@ -542,7 +557,7 @@ em { font-style: italic; }
   height: 320px;
   top: -90px;
   left: 8%;
-  background: rgba(34, 197, 94, 0.3);
+  background: rgba(224, 104, 14, 0.3);
   filter: blur(90px);
 }
 
@@ -551,7 +566,7 @@ em { font-style: italic; }
   height: 260px;
   bottom: -80px;
   right: 10%;
-  background: rgba(74, 222, 128, 0.2);
+  background: rgba(244, 176, 68, 0.2);
   filter: blur(80px);
 }
 
@@ -568,10 +583,10 @@ em { font-style: italic; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: linear-gradient(155deg, rgba(19, 40, 32, 0.88), rgba(19, 40, 32, 0.55));
+  background: linear-gradient(155deg, rgba(22, 48, 63, 0.88), rgba(22, 48, 63, 0.55));
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(136, 165, 183, 0.08);
   box-shadow:
     0 24px 55px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -584,7 +599,7 @@ em { font-style: italic; }
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.35), rgba(74, 222, 128, 0.35), transparent 65%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.35), rgba(244, 176, 68, 0.35), transparent 65%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -603,7 +618,7 @@ em { font-style: italic; }
   min-height: 430px;
   z-index: 3;
   text-align: center;
-  background: linear-gradient(155deg, rgba(19, 40, 32, 0.95), rgba(19, 40, 32, 0.68));
+  background: linear-gradient(155deg, rgba(22, 48, 63, 0.95), rgba(22, 48, 63, 0.68));
   box-shadow:
     0 30px 70px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -656,10 +671,10 @@ em { font-style: italic; }
 }
 
 .about-visual-card.is-active {
-  border-color: rgba(74, 222, 128, 0.28);
+  border-color: rgba(244, 176, 68, 0.28);
   box-shadow:
     0 34px 80px rgba(0, 0, 0, 0.5),
-    0 0 42px rgba(74, 222, 128, 0.13),
+    0 0 42px rgba(244, 176, 68, 0.13),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -677,7 +692,7 @@ em { font-style: italic; }
   transition: opacity 0.4s var(--ease-premium);
   background: radial-gradient(
     260px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(74, 222, 128, 0.16),
+    rgba(244, 176, 68, 0.16),
     transparent 70%
   );
 }
@@ -696,7 +711,7 @@ em { font-style: italic; }
   padding: 2.2rem 1rem 1rem;
   pointer-events: none;
   /* Scrim so badges stay legible if they overlap the card's own content. */
-  background: linear-gradient(to top, rgba(11, 26, 21, 0.92), rgba(11, 26, 21, 0.72) 45%, transparent);
+  background: linear-gradient(to top, rgba(14, 31, 43, 0.92), rgba(14, 31, 43, 0.72) 45%, transparent);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   opacity: 0;
   visibility: hidden;
@@ -889,9 +904,9 @@ em { font-style: italic; }
   border-radius: var(--radius-lg);
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 20%, rgba(74, 222, 128, 0.2), transparent 45%),
-    radial-gradient(circle at 88% 75%, rgba(34, 197, 94, 0.1), transparent 50%),
-    linear-gradient(160deg, #08120F 0%, #10211C 55%, #08120F 100%);
+    radial-gradient(circle at 12% 20%, rgba(244, 176, 68, 0.11), transparent 45%),
+    radial-gradient(circle at 88% 75%, rgba(224, 104, 14, 0.08), transparent 50%),
+    linear-gradient(160deg, #12283A 0%, #17334A 55%, #0D1D29 100%);
   padding: clamp(2.75rem, 6vw, 5rem) clamp(1.5rem, 5vw, 3.5rem);
 }
 
@@ -910,7 +925,7 @@ em { font-style: italic; }
   height: 320px;
   top: -110px;
   left: -70px;
-  background: rgba(34, 197, 94, 0.28);
+  background: rgba(224, 104, 14, 0.28);
   filter: blur(90px);
 }
 
@@ -919,7 +934,7 @@ em { font-style: italic; }
   height: 400px;
   bottom: -150px;
   right: -90px;
-  background: rgba(74, 222, 128, 0.18);
+  background: rgba(244, 176, 68, 0.18);
   filter: blur(105px);
 }
 
@@ -1029,7 +1044,7 @@ em { font-style: italic; }
 
 .capability-card:hover {
   background: var(--surface-2);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(136, 165, 183, 0.14);
   box-shadow: var(--shadow-md);
   transform: translateY(-6px);
 }
@@ -1116,14 +1131,16 @@ em { font-style: italic; }
   margin-bottom: 1.1rem;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(136, 165, 183, 0.08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
-.feature-visual--a { background: linear-gradient(135deg, #143F2A, #1F6B4B); }
-.feature-visual--b { background: linear-gradient(135deg, #123D46, #1E6A78); }
-.feature-visual--c { background: linear-gradient(135deg, #3A2C15, #7A5B1E); }
-.feature-visual--d { background: linear-gradient(135deg, #2B2246, #4E3D91); }
+/* One panel per brand colour, each a deep→mid ramp of that hue. Kept dark at
+   the top end so the off-white icon holds at least 3:1 against every stop. */
+.feature-visual--a { background: linear-gradient(135deg, #4A3211, #B07E28); }  /* Warm Gold */
+.feature-visual--b { background: linear-gradient(135deg, #45230A, #A64E0D); }  /* Burnt Orange */
+.feature-visual--c { background: linear-gradient(135deg, #24384A, #5B7B8E); }  /* Light Slate Blue */
+.feature-visual--d { background: linear-gradient(135deg, #0E1E29, #2C536E); }  /* Dark Blue */
 
 .feature-visual-icon {
   position: absolute;
@@ -1132,10 +1149,10 @@ em { font-style: italic; }
   align-items: center;
   justify-content: center;
   color: rgba(245, 245, 244, 0.9);
-  filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.22));
+  filter: drop-shadow(0 0 14px rgba(244, 176, 68, 0.22));
 }
 
-.feature-visual--a .feature-visual-icon { filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.25)); }
+.feature-visual--a .feature-visual-icon { filter: drop-shadow(0 0 14px rgba(244, 176, 68, 0.25)); }
 .feature-visual--b .feature-visual-icon { filter: drop-shadow(0 0 14px rgba(30, 106, 120, 0.4)); }
 .feature-visual--c .feature-visual-icon { filter: drop-shadow(0 0 14px rgba(196, 154, 74, 0.35)); }
 .feature-visual--d .feature-visual-icon { filter: drop-shadow(0 0 14px rgba(120, 100, 200, 0.35)); }
@@ -1260,7 +1277,7 @@ em { font-style: italic; }
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, var(--accent), var(--accent-hover));
-  box-shadow: 0 0 12px rgba(74, 222, 128, 0.6);
+  box-shadow: 0 0 12px rgba(244, 176, 68, 0.6);
   transition: width 0.7s var(--ease-premium);
 }
 
@@ -1294,8 +1311,8 @@ em { font-style: italic; }
   font-size: 1.1rem;
   font-weight: 600;
   color: rgba(245, 245, 244, 0.4);
-  background: #08120F;
-  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: #0B161E;
+  border: 2px solid rgba(136, 165, 183, 0.14);
   transition: all 0.4s var(--ease-premium);
 }
 
@@ -1318,8 +1335,8 @@ em { font-style: italic; }
 .process-node.is-active .process-node-circle {
   background: var(--accent);
   border-color: var(--accent);
-  color: #08120F;
-  box-shadow: 0 0 22px rgba(74, 222, 128, 0.55);
+  color: var(--on-accent);
+  box-shadow: 0 0 22px rgba(244, 176, 68, 0.55);
 }
 
 .process-node.is-active .process-node-circle {
@@ -1352,8 +1369,8 @@ em { font-style: italic; }
 
 .process-card.is-current {
   background: var(--surface-2);
-  border-color: rgba(74, 222, 128, 0.5);
-  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.2), var(--shadow-md);
+  border-color: rgba(244, 176, 68, 0.5);
+  box-shadow: 0 0 0 1px rgba(244, 176, 68, 0.2), var(--shadow-md);
   z-index: 2;
 }
 
@@ -1475,9 +1492,9 @@ em { font-style: italic; }
   overflow: hidden;
 }
 
-.blog-card-img--a { background: radial-gradient(circle at 70% 20%, rgba(74, 222, 128, 0.35), transparent 55%), linear-gradient(150deg, #08120F, #16302A); }
-.blog-card-img--b { background: radial-gradient(circle at 70% 20%, rgba(74, 222, 128, 0.35), transparent 55%), linear-gradient(150deg, #0A1712, #1B3B30); }
-.blog-card-img--c { background: radial-gradient(circle at 70% 20%, rgba(74, 222, 128, 0.35), transparent 55%), linear-gradient(150deg, #07100D, #132820); }
+.blog-card-img--a { background: radial-gradient(circle at 70% 20%, rgba(244, 176, 68, 0.35), transparent 55%), linear-gradient(150deg, #0B161E, #1B3648); }
+.blog-card-img--b { background: radial-gradient(circle at 70% 20%, rgba(224, 104, 14, 0.32), transparent 55%), linear-gradient(150deg, #0E1F2B, #24455C); }
+.blog-card-img--c { background: radial-gradient(circle at 70% 20%, rgba(136, 165, 183, 0.30), transparent 55%), linear-gradient(150deg, #091219, #16303F); }
 
 .blog-card-icon {
   position: absolute;
@@ -1489,7 +1506,7 @@ em { font-style: italic; }
 }
 
 .blog-card-icon svg {
-  filter: drop-shadow(0 0 18px rgba(34, 197, 94, 0.45));
+  filter: drop-shadow(0 0 18px rgba(224, 104, 14, 0.45));
 }
 
 .blog-card-icon::before {
@@ -1556,7 +1573,7 @@ em { font-style: italic; }
   min-width: 180px;
   padding: 0.9rem 1.3rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(136, 165, 183, 0.18);
   background: rgba(255, 255, 255, 0.06);
   color: var(--on-dark);
   font-size: 0.9rem;
@@ -1564,7 +1581,7 @@ em { font-style: italic; }
 }
 
 .newsletter-input::placeholder { color: rgba(245, 245, 244, 0.4); }
-.newsletter-input:focus { outline: none; border-color: rgba(255, 255, 255, 0.4); }
+.newsletter-input:focus { outline: none; border-color: rgba(136, 165, 183, 0.4); }
 
 .newsletter-note {
   margin-top: 0.85rem;
@@ -1672,7 +1689,7 @@ em { font-style: italic; }
   text-transform: uppercase;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(136, 165, 183, 0.16);
   color: rgba(255, 255, 255, 0.75);
   flex-shrink: 0;
 }
@@ -2026,7 +2043,7 @@ em { font-style: italic; }
 .op-option-grid--list .op-option-card { justify-content: center; text-align: center; }
 
 .op-option-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(136, 165, 183, 0.16);
   transform: translateY(-3px);
   color: var(--ink);
 }
@@ -2053,7 +2070,7 @@ em { font-style: italic; }
 
 .op-option-card.is-selected .op-option-icon {
   background: var(--accent);
-  color: #08120F;
+  color: var(--on-accent);
 }
 
 .op-field-grid {
@@ -2173,8 +2190,8 @@ em { font-style: italic; }
 }
 
 .op-add-email:hover {
-  background: rgba(74, 222, 128, 0.14);
-  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(244, 176, 68, 0.14);
+  border-color: rgba(244, 176, 68, 0.4);
   transform: translateY(-1px);
 }
 
@@ -2264,8 +2281,8 @@ em { font-style: italic; }
   height: 16px;
   margin-left: 0.5rem;
   border-radius: 50%;
-  border: 2px solid rgba(8, 18, 15, 0.25);
-  border-top-color: #08120F;
+  border: 2px solid rgba(11, 22, 30, 0.25);
+  border-top-color: var(--on-accent);
   animation: spinnerRotate 0.7s linear infinite;
   vertical-align: -3px;
 }
@@ -2358,3 +2375,37 @@ em { font-style: italic; }
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Burnt Orange — secondary / highlight role
+   Gold carries primary actions; orange marks the secondary path and live
+   states so the two accents stay distinguishable rather than interchangeable.
+   Orange is never used for small text (4.0:1 on --surface, under AA).
+   ========================================================================== */
+/* The outline button is the site's existing secondary action, so it takes the
+   secondary colour on hover — orange fill with Dark Blue text (4.6:1). */
+.btn-outline:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--on-accent);
+}
+
+/* Keyboard focus is orange so it never disappears against a gold control. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.op-option-card:focus-visible {
+  outline: 2px solid var(--accent-2-hover);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Selection inherits the accent instead of the browser's default blue. */
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* Section eyebrows alternate to the highlight colour where a section is
+   itself the secondary beat (features / blog), keeping rhythm across a page. */
+#core-features .eyebrow,
+#blog .eyebrow { color: var(--accent-2-hover); }
