@@ -16,11 +16,18 @@
 /*.js
   Cache-Control: public, max-age=31536000, immutable
 
+# Safe to keep immutable: every .png referenced by the site now carries a
+# ?v= in its URL, so a change ships under a new URL rather than waiting out
+# a cached copy.
 /*.png
   Cache-Control: public, max-age=31536000, immutable
 
+# NOT immutable: browsers, crawlers and search engines fetch /favicon.ico
+# directly at the root, where no ?v= can be attached — so a year-long
+# immutable policy here would make a future icon change unfixable for anyone
+# who already had the old one. A day is long enough to be free in practice.
 /*.ico
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 # HTML must revalidate so a deploy is picked up immediately — it carries the
 # ?v= references that bust everything above.
