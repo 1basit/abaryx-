@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0B161E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products &amp; Industry Solutions | Abaryx Solutions</title>
+  <meta name="description" content="Ready-to-deploy platforms for restaurants, cafes, retail, public sector and healthcare — POS, online ordering, loyalty, citizen portals and permitting, built and tailored by Abaryx.">
+
+  <!-- Canonical + social preview -->
+  <link rel="canonical" href="https://abaryx.com/products">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abaryx">
+  <meta property="og:url" content="https://abaryx.com/products">
+  <meta property="og:title" content="Products &amp; Industry Solutions | Abaryx Solutions">
+  <meta property="og:description" content="Ready-to-deploy platforms for restaurants, cafes, retail, public sector and healthcare — POS, online ordering, loyalty, citizen portals and permitting, built and tailored by Abaryx.">
+  <meta property="og:image" content="https://abaryx.com/logo-mark.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Products &amp; Industry Solutions | Abaryx Solutions">
+  <meta name="twitter:description" content="Ready-to-deploy platforms for restaurants, cafes, retail, public sector and healthcare — POS, online ordering, loyalty, citizen portals and permitting, built and tailored by Abaryx.">
+  <meta name="twitter:image" content="https://abaryx.com/logo-mark.png?v=2">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <!-- Main CSS (shared with index) -->
+  <script>
+    /* Enables the hero entrance only when the document is actually visible.
+       Animation clocks are frozen while a tab is hidden, so gating the
+       hidden start-state on this is what stops a background-tab load from
+       showing a blank hero. No JS, or JS disabled => content just shows. */
+    (function () {
+      var d = document.documentElement;
+      if (document.visibilityState === 'visible') { d.setAttribute('data-hero', 'in'); return; }
+      document.addEventListener('visibilitychange', function h() {
+        if (document.visibilityState === 'visible') {
+          d.setAttribute('data-hero', 'in');
+          document.removeEventListener('visibilitychange', h);
+        }
+      });
+    })();
+  </script>
+  <link rel="preload" as="style" href="styles.css?v=49">
+  <link rel="stylesheet" href="styles.css?v=49">
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero-wrapper" style="min-height: 78vh;">
+    <div class="hero-card" style="min-height: calc(78vh - 1.7rem);">
+
+      <nav class="floating-nav" id="main-nav">
+        <a href="index.html" class="floating-nav-logo">
+          <img src="logo-mark.png?v=2" alt="abaryx" class="logo-icon" width="401" height="132" fetchpriority="high" decoding="async">
+        </a>
+        <div class="floating-nav-links">
+          <a href="index.html#about">About</a>
+          <a href="services.html">Services</a>
+          <a href="products.html">Products</a>
+          <a href="index.html#process">Our Process</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="start-project.html" class="btn btn-dark btn-sm">Start a Project</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+      <div class="hero-content services-hero-content">
+        <div class="eyebrow eyebrow--on-dark">Products &amp; Solutions</div>
+
+        <h1 class="hero-heading" data-split style="font-size: clamp(2.4rem, 5.4vw, 4.25rem);">Software built for your <em>industry</em></h1>
+
+        <p class="hero-subtext" data-split-fade>
+          Proven platforms for the systems every operator depends on — point of sale, ordering, loyalty, citizen services — delivered as your own product rather than another subscription you rent.
+        </p>
+
+        <div class="hero-actions" style="margin-bottom: 2.5rem;">
+          <a href="start-project.html" class="btn btn-light">Start Your Project</a>
+          <a href="#industries" class="btn btn-ghost-light">Browse Industries</a>
+        </div>
+
+        <div class="marquee-row" style="max-width: 640px; margin: 0 auto;">
+          <div class="marquee-track" style="animation-duration: 24s;">
+            <span class="tag-pill">Restaurants</span>
+            <span class="tag-pill">Caf&eacute;s</span>
+            <span class="tag-pill">Public Sector</span>
+            <span class="tag-pill">Retail</span>
+            <span class="tag-pill">Healthcare</span>
+            <span class="tag-pill">Hospitality</span>
+            <span class="tag-pill">Restaurants</span>
+            <span class="tag-pill">Caf&eacute;s</span>
+            <span class="tag-pill">Public Sector</span>
+            <span class="tag-pill">Retail</span>
+            <span class="tag-pill">Healthcare</span>
+            <span class="tag-pill">Hospitality</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile menu overlay -->
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="index.html#about">About</a>
+    <a href="services.html">Services</a>
+    <a href="products.html">Products</a>
+    <a href="index.html#process">Our Process</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="start-project.html" class="nav-mobile-cta">Start a Project</a>
+  </div>
+
+  <!-- ==================== INDUSTRY SOLUTIONS ==================== -->
+  <section class="section" id="industries">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">What We Build</div>
+        <h2 class="heading-lg" data-split>Solutions by <em>industry</em></h2>
+        <p class="section-sub">
+          Every product below maps to a system these operators already run day to day. We build them as your own platform — your branding, your data, your rules — instead of another per-terminal subscription.
+        </p>
+      </div>
+
+      <!-- Restaurants -->
+      <div class="services-category">
+        <div class="services-category-header">
+          <div class="services-category-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2v7a3 3 0 0 0 3 3 3 3 0 0 0 3-3V2M6 12v10M16 2c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6zM18 11v11"/></svg>
+          </div>
+          <h3>Restaurant Solutions</h3>
+        </div>
+        <div class="services-category-grid">
+          <div class="service-detail-card" data-reveal>
+            <h4>Point of Sale &amp; Payments</h4>
+            <p>The system everything else hangs off — order entry, split bills, table management, tips and tax handling, with offline-first terminals that keep selling when the network drops.</p>
+            <div class="service-detail-card__tags">
+              <span>Offline-first</span><span>Card &amp; wallet</span><span>Multi-terminal</span><span>Tip pooling</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Online Ordering &amp; Delivery</h4>
+            <p>Direct-to-customer ordering on your own domain, so you keep the margin third-party marketplaces take. Menu sync, scheduled pickup, and delivery dispatch built in.</p>
+            <div class="service-detail-card__tags">
+              <span>Direct ordering</span><span>Menu sync</span><span>Dispatch</span><span>Commission-free</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Kitchen Display System</h4>
+            <p>Tickets routed by station with live prep timers, course firing, and bump-bar control — replacing printed chits and the misreads that come with them.</p>
+            <div class="service-detail-card__tags">
+              <span>Station routing</span><span>Prep timers</span><span>Course firing</span><span>Expo view</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Inventory &amp; Recipe Costing</h4>
+            <p>Stock depletes automatically as items sell, with recipe-level costing, supplier ordering, and variance reporting that shows where margin is actually leaking.</p>
+            <div class="service-detail-card__tags">
+              <span>Auto-depletion</span><span>Plate cost</span><span>Purchase orders</span><span>Waste tracking</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Reservations &amp; Table Management</h4>
+            <p>Online booking with floor-plan aware seating, waitlists, SMS confirmations and no-show tracking, plus guest history that follows diners between visits.</p>
+            <div class="service-detail-card__tags">
+              <span>Floor plans</span><span>Waitlist</span><span>SMS reminders</span><span>Guest profiles</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Staff Scheduling &amp; Labour</h4>
+            <p>Forecast-driven rotas built from your own sales history, with clock-in tied to the POS, overtime alerts, and labour cost tracked live against revenue.</p>
+            <div class="service-detail-card__tags">
+              <span>Demand forecast</span><span>Clock-in</span><span>Overtime alerts</span><span>Labour %</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cafés -->
+      <div class="services-category">
+        <div class="services-category-header">
+          <div class="services-category-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3"/></svg>
+          </div>
+          <h3>Caf&eacute; &amp; Coffee Shop Solutions</h3>
+        </div>
+        <div class="services-category-grid">
+          <div class="service-detail-card" data-reveal>
+            <h4>Quick-Service POS</h4>
+            <p>Built for queue speed rather than table service — modifier-heavy drink builds, one-tap repeat orders, and a counter flow a new barista can learn in a shift.</p>
+            <div class="service-detail-card__tags">
+              <span>Fast checkout</span><span>Drink modifiers</span><span>Repeat order</span><span>Tap to pay</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Digital Loyalty &amp; Rewards</h4>
+            <p>Points, tiers or paid membership, issued straight into Apple and Google Wallet so regulars enrol in one tap with no app to download.</p>
+            <div class="service-detail-card__tags">
+              <span>Apple Wallet</span><span>Google Wallet</span><span>Points &amp; tiers</span><span>No app needed</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Mobile Order Ahead</h4>
+            <p>Regulars order on the walk over and skip the queue, with pickup windows throttled to what the bar can actually produce during a rush.</p>
+            <div class="service-detail-card__tags">
+              <span>Order ahead</span><span>Pickup windows</span><span>Throttling</span><span>Push updates</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Subscriptions &amp; Coffee Clubs</h4>
+            <p>Recurring bean deliveries and daily-cup memberships with billing, pausing and roast preferences handled end to end — predictable revenue between rushes.</p>
+            <div class="service-detail-card__tags">
+              <span>Recurring billing</span><span>Pause &amp; skip</span><span>Roast profiles</span><span>Churn reporting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public sector -->
+      <div class="services-category">
+        <div class="services-category-header">
+          <div class="services-category-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M4 21V10M20 21V10M8 21V14h8v7M12 2 2 8h20L12 2z"/></svg>
+          </div>
+          <h3>Public Sector Solutions</h3>
+        </div>
+        <div class="services-category-grid">
+          <div class="service-detail-card" data-reveal>
+            <h4>Citizen Services Portal</h4>
+            <p>One authenticated account for every interaction a resident has with you — applications, payments, documents and case status — instead of a dozen disconnected forms.</p>
+            <div class="service-detail-card__tags">
+              <span>Single sign-on</span><span>Document vault</span><span>Payments</span><span>Case status</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Permitting &amp; Licensing</h4>
+            <p>Applications, plan review, fee calculation, inspection scheduling and renewals on one workflow, with a public status page that removes most "where is my permit" calls.</p>
+            <div class="service-detail-card__tags">
+              <span>Plan review</span><span>Fee engine</span><span>Inspections</span><span>Auto-renewals</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>311 Service Requests</h4>
+            <p>Non-emergency reporting from web and mobile with photo and GPS capture, automatic routing to the right department, SLA timers and a public resolution map.</p>
+            <div class="service-detail-card__tags">
+              <span>Geo-tagging</span><span>Auto-routing</span><span>SLA tracking</span><span>Public map</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Digital Identity &amp; e-KYC</h4>
+            <p>Verified citizen identity with document checks, liveness detection and consent-based data sharing, built to integrate with national ID and government API standards.</p>
+            <div class="service-detail-card__tags">
+              <span>e-KYC</span><span>Liveness</span><span>Consent ledger</span><span>National ID APIs</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Revenue &amp; Tax Collection</h4>
+            <p>Assessment, billing, online payment and arrears management for property tax, utilities and municipal fees, with reconciliation your finance team can audit.</p>
+            <div class="service-detail-card__tags">
+              <span>Assessments</span><span>Online payment</span><span>Arrears</span><span>Reconciliation</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Grievance &amp; Case Management</h4>
+            <p>Complaints tracked from intake to resolution with escalation ladders, department handoffs, audit trails and the transparency reporting oversight bodies ask for.</p>
+            <div class="service-detail-card__tags">
+              <span>Escalation</span><span>Audit trail</span><span>Departments</span><span>Transparency</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retail & hospitality -->
+      <div class="services-category">
+        <div class="services-category-header">
+          <div class="services-category-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h18l-1.5 11h-15L3 9zM3 9l2-5h14l2 5M9 13v4M15 13v4"/></svg>
+          </div>
+          <h3>Retail &amp; Hospitality Solutions</h3>
+        </div>
+        <div class="services-category-grid">
+          <div class="service-detail-card" data-reveal>
+            <h4>Omnichannel Retail POS</h4>
+            <p>One stock ledger across shop floor, warehouse and online storefront, so the last unit cannot be sold twice and click-and-collect actually reflects reality.</p>
+            <div class="service-detail-card__tags">
+              <span>Unified stock</span><span>Click &amp; collect</span><span>Barcode</span><span>Multi-store</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Property &amp; Booking Management</h4>
+            <p>Room and venue inventory, rate rules, channel distribution and guest messaging for hotels, guesthouses and event spaces — with overbooking guarded at the source.</p>
+            <div class="service-detail-card__tags">
+              <span>Rate rules</span><span>Channel sync</span><span>Housekeeping</span><span>Guest messaging</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>Multi-Location Analytics</h4>
+            <p>Every branch on one dashboard — sales, labour, waste and basket mix compared side by side, with the outliers surfaced rather than buried in exports.</p>
+            <div class="service-detail-card__tags">
+              <span>Branch compare</span><span>Live KPIs</span><span>Anomaly alerts</span><span>Exports</span>
+            </div>
+          </div>
+          <div class="service-detail-card" data-reveal>
+            <h4>AI Demand Forecasting</h4>
+            <p>Prep and purchasing volumes predicted from your own trading history, seasonality and local weather, so you buy for the day you are about to have.</p>
+            <div class="service-detail-card__tags">
+              <span>Sales history</span><span>Seasonality</span><span>Weather signals</span><span>Waste reduction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== HOW WE DELIVER ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">How It Works</div>
+        <h2 class="heading-lg" data-split>Yours to <em>own</em>, not to rent</h2>
+        <p class="section-sub">
+          Each product starts from a proven foundation, then gets shaped around how you actually operate. You keep the source, the data and the roadmap.
+        </p>
+      </div>
+      <div class="core-grid">
+        <div class="core-card" data-reveal>
+          <div class="core-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+          </div>
+          <h3>Proven foundation</h3>
+          <p>You are not paying us to discover how a POS or permit workflow works. The hard parts are already built and tested — we start from there.</p>
+        </div>
+        <div class="core-card" data-reveal>
+          <div class="core-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3>Tailored to your operation</h3>
+          <p>Your menu structure, approval chain, tax rules and branding. The shape of the software follows how your team already works.</p>
+        </div>
+        <div class="core-card" data-reveal>
+          <div class="core-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>You own it outright</h3>
+          <p>Your data stays yours and the licence does not meter your growth. No per-terminal fee that scales against you as you open the next site.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA (dark panel) ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="panel-dark">
+        <div class="join-inner">
+          <h2 class="heading-lg text-on-dark" data-split>Don't see your <em>industry</em>?</h2>
+          <p class="text-on-dark-muted" style="margin-bottom: 2.25rem;">These are the platforms we are asked for most often — but they are starting points, not a catalogue. Tell us how you operate and we'll scope the right build.</p>
+          <div class="hero-actions">
+            <a href="start-project.html" class="btn btn-light">Start Your Project</a>
+            <a href="#" class="btn btn-ghost-light" data-cal-booking>Schedule a Call</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="logo-mark.png?v=2" alt="abaryx" class="logo-icon" width="401" height="132" loading="lazy" decoding="async">
+          </a>
+          <p>Intelligent software architecture for ambitious global brands.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Navigation</div>
+          <a href="index.html#about">About</a>
+          <a href="services.html">Services</a>
+          <a href="products.html">Products</a>
+          <a href="index.html#process">Our Process</a>
+          <a href="index.html#blog">Blog</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Company</div>
+          <a href="index.html#capabilities">Capabilities</a>
+          <a href="index.html#solutions">Why Abaryx</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Stay In The Loop</div>
+          <form class="newsletter-form" id="newsletter-form-footer" style="max-width: 100%; justify-content: flex-start;">
+            <input type="email" class="newsletter-input" placeholder="Your email" required>
+            <button type="submit" class="btn btn-dark btn-sm">Join</button>
+          </form>
+          <p class="newsletter-note" id="newsletter-note-footer">Get engineering insights, monthly.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Abaryx. All rights reserved.</p>
+        <p>Built with precision.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+
+  <!-- Main JS (shared) -->
+  <script src="main.js?v=35" defer></script>
+</body>
+</html>

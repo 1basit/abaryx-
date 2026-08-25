@@ -283,7 +283,7 @@ em { font-style: italic; }
   position: relative;
   z-index: 100;
   width: 100%;
-  max-width: 900px;
+  max-width: 960px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -317,19 +317,23 @@ em { font-style: italic; }
 
 .floating-nav-links {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  white-space: nowrap;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .floating-nav-links a {
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.85rem;
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--ink-soft);
   border-radius: 999px;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  /* Was `transition: all`, which asks the browser to watch every animatable
+     property including layout ones. Only these two actually change. */
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .floating-nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
