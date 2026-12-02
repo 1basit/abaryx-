@@ -2670,3 +2670,15 @@ textarea:focus-visible,
   .work-grid--tall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .creator-grid { grid-template-columns: 1fr; }
 }
+
+/* Proof strip above the homepage work grid — a quiet credibility line, so the
+   channel names register before the edits themselves do. */
+.work-proof { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+.work-proof-label {
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
