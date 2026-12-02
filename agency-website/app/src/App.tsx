@@ -39,11 +39,17 @@ export default function App() {
       ]}
       /* ---- Services (template's "skills" sheet) ---- */
       tools={[
-        { name: "Premiere", mark: "Pr", bg: "#2a1a4a", fg: "#eea4fa", note: "where most long-form lives" },
+        { name: "Premiere Pro", mark: "Pr", bg: "#2a1a4a", fg: "#eea4fa", note: "where most long-form lives" },
         { name: "After Effects", mark: "Ae", bg: "#1a1a3a", fg: "#9a9aff", note: "motion graphics and titles" },
-        { name: "DaVinci", mark: "Dv", bg: "#1f1f24", fg: "#f4b044", note: "grading and finishing" },
+        { name: "DaVinci Resolve", mark: "Dv", bg: "#1f1f24", fg: "#f4b044", note: "grading and finishing" },
         { name: "CapCut", mark: "Cc", bg: "#111317", fg: "#ffffff", note: "fast turnarounds on shorts" },
-        { name: "Figma", mark: "figma", bg: "#1e1e1e", fg: "#ffffff", note: "thumbnails and brand kits" },
+        { name: "Photoshop", mark: "Ps", bg: "#001e36", fg: "#31a8ff", note: "thumbnails and key art" },
+        { name: "Illustrator", mark: "Ai", bg: "#330000", fg: "#ff9a00", note: "logos and vector graphics" },
+        { name: "Canva", mark: "Cv", bg: "#00c4cc", fg: "#ffffff", note: "quick templates your team can edit" },
+        { name: "Figma", mark: "figma", bg: "#1e1e1e", fg: "#ffffff", note: "brand kits and layout" },
+        { name: "Notion", mark: "N", bg: "#ffffff", fg: "#111111", note: "calendars, briefs and scripts" },
+        { name: "Slack", mark: "Sl", bg: "#4a154b", fg: "#ffffff", note: "where you reach us day to day" },
+        { name: "Frame.io", mark: "Fr", bg: "#1b1b1f", fg: "#5b53ff", note: "reviews with timestamped notes" },
       ]}
       toolNote="hover a tool"
       skillsIntro="What a retainer actually covers."
