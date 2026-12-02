@@ -12,7 +12,8 @@ export default function App() {
       location="Remote"
       title="Abaryx"
       docLabel="Showreel"
-      portrait={S + "team.webp"}
+      portrait={S + "mark.webp"}
+      portraitMark
       traits={["strategy-led", "hook-obsessed", "retention-first", "fast", "precise", "relentless"]}
       greeting="Hey."
       bio={
@@ -28,8 +29,8 @@ export default function App() {
         { title: "Scripts & Production", place: "Full scripts, shot lists, filming guide", period: "03" },
         { title: "Edit & Publish", place: "Final edits, thumbnails, performance review", period: "04" },
       ]}
-      cvUrl="https://abaryx.com/work"
-      cvNote="scan for the full reel"
+      cvUrl="https://www.linkedin.com/company/abaryx"
+      cvNote="scan for our LinkedIn"
       languages={[
         { name: "YouTube", level: "long & short", value: 1 },
         { name: "TikTok", level: "short-form", value: 0.9 },

@@ -89,6 +89,8 @@ export type MarginaliaPortfolioTemplateProps = {
   docLabel?: string
   /** Portrait photo URL; shown in greyscale, colour on hover. */
   portrait?: string
+  /** Treat `portrait` as a logo/mark: shown whole, in colour, not cropped. */
+  portraitMark?: boolean
   /** Handwritten words around the portrait, each with an arrow pointing in. */
   traits?: string[]
   greeting?: string
@@ -800,6 +802,11 @@ const CSS = `
 .mgn-portrait-img{position:absolute;inset:0;overflow:hidden;border-radius:4px;background:color-mix(in oklab,var(--mgn-ink) 10%,var(--mgn-paper))}
 .mgn-portrait-img img{width:100%;height:100%;max-width:none;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.04);transition:filter .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .mgn-portrait:hover .mgn-portrait-img img{filter:grayscale(0) contrast(1);transform:scale(1.09)}
+/* A logo is not a photograph: no greyscale, no crop, and it sits on the
+   sheet rather than filling a frame. */
+.mgn-portrait-img[data-mark]{background:transparent}
+.mgn-portrait-img[data-mark] img{object-fit:contain;filter:none;transform:scale(1);padding:4%}
+.mgn-portrait:hover .mgn-portrait-img[data-mark] img{filter:none;transform:scale(1.04)}
 .mgn-trait{position:absolute;transform:translate(-50%,-50%);font-size:clamp(17px,1.9cqi,27px);white-space:nowrap}
 .mgn-hello-copy .mgn-h2{font-size:clamp(64px,10.5cqi,180px)}
 .mgn-hello-copy .mgn-p{max-width:52ch;margin-top:clamp(18px,2.4cqi,34px);text-align:justify;hyphens:auto}
@@ -1671,8 +1678,8 @@ const TRAIT_SPOTS: { at: Pt; a: Pt; b: Pt; bend: number }[] = [
   { at: [392, 490], a: [372, 470], b: [342, 440], bend: -0.25 },
 ]
 
-function Hello({ info, portrait, traits, greeting, bio, name }: {
-  info: SheetInfo; portrait: string; traits: string[]; greeting: string; bio: string; name: string
+function Hello({ info, portrait, portraitMark, traits, greeting, bio, name }: {
+  info: SheetInfo; portrait: string; traits: string[]; greeting: string; bio: string; name: string; portraitMark?: boolean
 }) {
   const layer = React.useRef(null as HTMLDivElement | null)
   const pic = React.useRef(null as HTMLDivElement | null)
@@ -1691,7 +1698,7 @@ function Hello({ info, portrait, traits, greeting, bio, name }: {
       <div className="mgn-two">
         <div className="mgn-traits" data-ink onPointerMove={move} onPointerLeave={leave}>
           <div className="mgn-portrait" ref={pic}>
-            <div className="mgn-portrait-img">{portrait && <img src={photo(portrait, 720)} alt={name} loading="lazy" decoding="async" />}</div>
+            <div className="mgn-portrait-img" data-mark={portraitMark ? "true" : undefined}>{portrait && <img src={portraitMark ? portrait : photo(portrait, 720)} alt={name} loading="lazy" decoding="async" />}</div>
             <PenMark kind="box" seed={21} padX={10} padY={10} />
             <PenMark kind="box" seed={22} padX={16} padY={16} />
           </div>
@@ -2173,6 +2180,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
     title = DEFAULTS.title,
     docLabel = DEFAULTS.docLabel,
     portrait = DEFAULTS.portrait,
+    portraitMark = false,
     traits = DEFAULTS.traits,
     greeting = DEFAULTS.greeting,
     bio = DEFAULTS.bio,
@@ -2470,7 +2478,7 @@ export default function MarginaliaPortfolioTemplate(props: MarginaliaPortfolioTe
           case "cover":
             return <Cover key={info.id} info={info} title={title} name={name} role={role} year={year} location={location} docLabel={docLabel} inkTrail={inkTrail} />
           case "hello":
-            return <Hello key={info.id} info={info} portrait={portrait} traits={traits} greeting={greeting} bio={bio} name={name} />
+            return <Hello key={info.id} info={info} portrait={portrait} portraitMark={portraitMark} traits={traits} greeting={greeting} bio={bio} name={name} />
           case "education":
             return <Education key={info.id} info={info} intro={educationIntro} education={education} cvUrl={cvUrl} cvNote={cvNote} languages={languages} />
           case "skills":
