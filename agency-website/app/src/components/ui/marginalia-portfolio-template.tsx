@@ -61,7 +61,7 @@ export type MgnProject = {
   /** "phone" (9:19.5, default) or "wide" (16:9) for landscape work. */
   frame?: "phone" | "wide"
   /** Per-image captions for "media" screens, parallel to `images`. */
-  captions?: { title: string; meta?: string }[]
+  captions?: { title: string; meta?: string; href?: string }[]
   /** The app's own UI colour inside the screens. */
   accent?: string
   /** Sheet colour; defaults alternate night / paper. */
@@ -868,6 +868,12 @@ const CSS = `
 .mgn-phone[data-frame="wide"] .mgn-phone-body{border-radius:3.2cqw;padding:1.1cqw}
 .mgn-phone[data-frame="wide"] .mgn-screen{border-radius:2.4cqw}
 .mgn-screen-media .mgn-status{display:none}
+.mgn-phone-link{position:absolute;inset:0;z-index:6;border-radius:inherit;display:grid;place-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.mgn-phone-play{width:16cqw;height:16cqw;max-width:62px;max-height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#111;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:.92;transition:transform .25s cubic-bezier(.16,1,.3,1),opacity .25s}
+.mgn-phone-play svg{width:46%;height:46%;margin-left:6%}
+.mgn-phone-link:hover .mgn-phone-play,.mgn-phone-link:focus-visible .mgn-phone-play{transform:scale(1.12);opacity:1}
+.mgn-phone-link:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.mgn-phone[data-frame="wide"] .mgn-phone-play{width:11cqw;height:11cqw}
 .mgn-island{position:absolute;left:50%;top:2.6cqw;width:28cqw;height:8cqw;border-radius:99px;background:#0b0b0c;transform:translateX(-50%);z-index:5}
 .mgn-status{position:absolute;left:0;right:0;top:0;height:13cqw;display:flex;justify-content:space-between;align-items:center;padding:1cqw 9cqw 0;font-size:4.2cqw;font-weight:600;z-index:4}
 .mgn-status i{display:flex;gap:1.4cqw;align-items:center}
@@ -1450,11 +1456,28 @@ function Screen({ kind, p, shift }: { kind: MgnScreen; p: MgnProject; shift: num
 }
 
 function Phone({ p, kind, shift = 0 }: { p: MgnProject; kind: MgnScreen; shift?: number }) {
+  // Only "media" frames show real work, so only those are worth linking out.
+  const caps = p.captions || []
+  const c = caps.length ? caps[shift % caps.length] : null
+  const link = kind === "media" && c && c.href ? c : null
   return (
     <div className="mgn-phone" data-frame={p.frame || "phone"} role="img" aria-label={p.name + " — " + kind}>
       <div className="mgn-phone-body">
         <Screen kind={kind} p={p} shift={shift} />
         {(p.frame || "phone") === "phone" && <span className="mgn-island" />}
+        {link && (
+          <a
+            className="mgn-phone-link"
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={"Watch " + link.title + " (opens in a new tab)"}
+          >
+            <span className="mgn-phone-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            </span>
+          </a>
+        )}
       </div>
     </div>
   )

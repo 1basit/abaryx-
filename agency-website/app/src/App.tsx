@@ -12,7 +12,7 @@ export default function App() {
       location="Remote"
       title="Abaryx"
       docLabel="Showreel"
-      portrait={S + "portrait.webp"}
+      portrait={S + "team.webp"}
       traits={["strategy-led", "hook-obsessed", "retention-first", "fast", "precise", "relentless"]}
       greeting="Hey."
       bio={
@@ -79,9 +79,9 @@ export default function App() {
           ],
           images: [S + "yt-EY2Oz_BBRPQ.webp", S + "yt-pCbZYe2yoDo.webp", S + "yt-bmEtZ7z_G5U.webp"],
           captions: [
-            { title: "Is Croatia in Trouble?", meta: "HRVizak \u00b7 World Cup vlog" },
-            { title: "I Tried to Code Chess", meta: "commonLuke \u00b7 story-driven edit" },
-            { title: "Can My Viewers Vibe Code?", meta: "uncommonLuke \u00b7 challenge edit" },
+            { title: "Is Croatia in Trouble?", meta: "HRVizak \u00b7 World Cup vlog", href: "https://www.youtube.com/watch?v=EY2Oz_BBRPQ" },
+            { title: "I Tried to Code Chess", meta: "commonLuke \u00b7 story-driven edit", href: "https://www.youtube.com/watch?v=pCbZYe2yoDo" },
+            { title: "Can My Viewers Vibe Code?", meta: "uncommonLuke \u00b7 challenge edit", href: "https://www.youtube.com/watch?v=bmEtZ7z_G5U" },
           ],
           screens: ["media", "media", "media"],
           frame: "wide",
@@ -102,9 +102,9 @@ export default function App() {
           ],
           images: [S + "yt-zOsqCmP2x-0.webp", S + "yt-_CQvQNGEYcg.webp", S + "short-joe-rogan.webp"],
           captions: [
-            { title: "Predicting Belgium's XI", meta: "Matchday \u00b7 football short" },
-            { title: "Tyla at the World Cup", meta: "Gold Island Music" },
-            { title: "Joe Rogan on Food", meta: "podcast clip" },
+            { title: "Predicting Belgium's XI", meta: "Matchday \u00b7 football short", href: "https://www.youtube.com/watch?v=zOsqCmP2x-0" },
+            { title: "Tyla at the World Cup", meta: "Gold Island Music", href: "https://www.youtube.com/watch?v=_CQvQNGEYcg" },
+            { title: "Joe Rogan on Food", meta: "podcast clip", href: "/work/video/joe-rogan-food.mp4" },
           ],
           screens: ["media", "media", "media"],
           frame: "phone",
@@ -125,9 +125,9 @@ export default function App() {
           ],
           images: [S + "short-donnarumma.webp", S + "short-match-forfeit.webp", S + "short-toilet-rush.webp"],
           captions: [
-            { title: "Did PSG Scam Man City?", meta: "transfer story, animated" },
-            { title: "149 Own Goals on Purpose", meta: "football history" },
-            { title: "The Match That Drained Tokyo", meta: "stat explainer" },
+            { title: "Did PSG Scam Man City?", meta: "transfer story, animated", href: "/work/video/donnarumma.mp4" },
+            { title: "149 Own Goals on Purpose", meta: "football history", href: "/work/video/match-forfeit.mp4" },
+            { title: "The Match That Drained Tokyo", meta: "stat explainer", href: "/work/video/toilet-rush.mp4" },
           ],
           screens: ["media", "media", "media"],
           frame: "phone",
