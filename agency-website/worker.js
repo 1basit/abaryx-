@@ -176,7 +176,7 @@ async function handleProjectInquiry(request, env) {
   await recordRateLimitedRequest(env, ip);
 
   const submittedAt = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
-  const ownerEmail = env.OWNER_EMAIL || 'abdulbasit@abaryx.com';
+  const ownerEmail = env.OWNER_EMAIL || 'contact@abaryx.com';
 
   // The confirmation goes to the submitter plus any additional contacts
   // they listed. De-duplicated (case-insensitively) so nobody who typed

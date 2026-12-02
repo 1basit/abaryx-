@@ -155,7 +155,7 @@ export default function App() {
       ]}
       /* ---- Contact ---- */
       thanks="Thanks for scrolling"
-      email="abdulbasit@abaryx.com"
+      email="contact@abaryx.com"
       links={[
         { label: "Start a Project", href: "/start-project" },
         { label: "Full Work", href: "/work" },
