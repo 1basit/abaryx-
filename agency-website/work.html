@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0B161E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Work | Abaryx</title>
+  <meta name="description" content="Video editing work by Abaryx — long-form, shorts and motion graphics for creators with 3M+ subscribers across gaming, football, fitness, music, science and tech.">
+
+  <!-- Canonical + social preview -->
+  <link rel="canonical" href="https://abaryx.com/work">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abaryx">
+  <meta property="og:url" content="https://abaryx.com/work">
+  <meta property="og:title" content="Our Work | Abaryx">
+  <meta property="og:description" content="Video editing work by Abaryx — long-form, shorts and motion graphics for creators with 3M+ subscribers across gaming, football, fitness, music, science and tech.">
+  <meta property="og:image" content="https://abaryx.com/logo-mark.png?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our Work | Abaryx">
+  <meta name="twitter:description" content="Video editing work by Abaryx — long-form, shorts and motion graphics for creators with 3M+ subscribers across gaming, football, fitness, music, science and tech.">
+  <meta name="twitter:image" content="https://abaryx.com/logo-mark.png?v=2">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <!-- Main CSS (shared with index) -->
+  <script>
+    /* Enables the hero entrance only when the document is actually visible.
+       Animation clocks are frozen while a tab is hidden, so gating the
+       hidden start-state on this is what stops a background-tab load from
+       showing a blank hero. No JS, or JS disabled => content just shows. */
+    (function () {
+      var d = document.documentElement;
+      if (document.visibilityState === 'visible') { d.setAttribute('data-hero', 'in'); return; }
+      document.addEventListener('visibilitychange', function h() {
+        if (document.visibilityState === 'visible') {
+          d.setAttribute('data-hero', 'in');
+          document.removeEventListener('visibilitychange', h);
+        }
+      });
+    })();
+  </script>
+  <link rel="preload" as="style" href="styles.css?v=51">
+  <link rel="stylesheet" href="styles.css?v=51">
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero-wrapper" style="min-height: 78vh;">
+    <div class="hero-card" style="min-height: calc(78vh - 1.7rem);">
+
+      <nav class="floating-nav" id="main-nav">
+        <a href="index.html" class="floating-nav-logo">
+          <img src="logo-mark.png?v=2" alt="abaryx" class="logo-icon" width="401" height="132" fetchpriority="high" decoding="async">
+        </a>
+        <div class="floating-nav-links">
+          <a href="index.html#about">About</a>
+          <a href="services.html">Services</a>
+          <a href="work.html">Work</a>
+          <a href="products.html">Products</a>
+          <a href="index.html#process">Our Process</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="start-project.html" class="btn btn-dark btn-sm">Start a Project</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+      <div class="hero-content services-hero-content">
+        <div class="eyebrow eyebrow--on-dark">Our Work</div>
+
+        <h1 class="hero-heading" data-split style="font-size: clamp(2.4rem, 5.4vw, 4.25rem);">Edits that earned their <em>views</em></h1>
+
+        <p class="hero-subtext" data-split-fade>
+          Long-form, shorts and motion graphics for channels from 4K to 3M+ subscribers — gaming, football, fitness, music, science and tech.
+        </p>
+
+        <div class="hero-actions" style="margin-bottom: 2.5rem;">
+          <a href="start-project.html" class="btn btn-light">Start a Project</a>
+          <a href="#long-form" class="btn btn-ghost-light">Watch the Edits</a>
+        </div>
+
+        <div class="work-stats">
+          <div class="work-stat"><span class="work-stat-num">30+</span><span class="work-stat-label">Creators worked with</span></div>
+          <div class="work-stat"><span class="work-stat-num">200+</span><span class="work-stat-label">Videos delivered</span></div>
+          <div class="work-stat"><span class="work-stat-num">24–72h</span><span class="work-stat-label">Average turnaround</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile menu overlay -->
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="index.html#about">About</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Work</a>
+    <a href="products.html">Products</a>
+    <a href="index.html#process">Our Process</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="start-project.html" class="nav-mobile-cta">Start a Project</a>
+  </div>
+
+  <!-- ==================== CREATORS ==================== -->
+  <section class="section" id="creators">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Creators We Work With</div>
+        <h2 class="heading-lg" data-split>Channels we help <em>grow</em></h2>
+        <p class="section-sub">
+          From 4K-subscriber podcasts to 3M+ gaming channels. Different audiences, same pipeline — research, hook, script, edit.
+        </p>
+      </div>
+      <div class="creator-grid">
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/memntoe.webp" alt="Mementoe" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Mementoe</span>
+              <span class="creator-subs">3.1M+ subscribers</span>
+              <span class="creator-niche">Gaming &amp; Shorts</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/tayo.webp" alt="Tayo Ricci" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Tayo Ricci</span>
+              <span class="creator-subs">3M+ subscribers</span>
+              <span class="creator-niche">Shorts &amp; Musician</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/jackgordon.webp" alt="Jack Gordon" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Jack Gordon</span>
+              <span class="creator-subs">853K+ subscribers</span>
+              <span class="creator-niche">Science &amp; Space</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/yash.webp" alt="Yash Sharma Fitness" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Yash Sharma Fitness</span>
+              <span class="creator-subs">500K+ subscribers</span>
+              <span class="creator-niche">Fitness &amp; Lifestyle</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/hrvizak.webp" alt="HRVizak" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">HRVizak</span>
+              <span class="creator-subs">316K+ subscribers</span>
+              <span class="creator-niche">Football &amp; Sports</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/dude.webp" alt="Dude Real Media" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Dude Real Media</span>
+              <span class="creator-subs">180K+ subscribers</span>
+              <span class="creator-niche">Clipping</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/goldisland.webp" alt="Gold Island Music" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Gold Island Music</span>
+              <span class="creator-subs">165K+ subscribers</span>
+              <span class="creator-niche">Music</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/ryan.webp" alt="Ryan Haff" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Ryan Haff</span>
+              <span class="creator-subs">140K+ followers</span>
+              <span class="creator-niche">Fitness &amp; Nutrition</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/viralclub.webp" alt="ViralClub" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">ViralClub</span>
+              <span class="creator-subs">120K+ subscribers</span>
+              <span class="creator-niche">Podcast Clipping</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/matchday.webp" alt="Matchday" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Matchday</span>
+              <span class="creator-subs">64K+ subscribers</span>
+              <span class="creator-niche">Football</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/commonluke.webp" alt="commonLuke" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">commonLuke</span>
+              <span class="creator-subs">57K+ subscribers</span>
+              <span class="creator-niche">Coding &amp; Tech</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/nealgardner.webp" alt="Neal Talks Football" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Neal Talks Football</span>
+              <span class="creator-subs">6.7K+ subscribers</span>
+              <span class="creator-niche">Football Podcast</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/catacards.webp" alt="CataCards" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">CataCards</span>
+              <span class="creator-subs">3.9K+ subscribers</span>
+              <span class="creator-niche">Pokémon &amp; Collecting</span>
+            </div>
+          </div>
+          <div class="creator-card" data-reveal>
+            <img class="creator-avatar" src="work/img/curve.webp" alt="Curve Media" width="96" height="96" loading="lazy" decoding="async">
+            <div class="creator-meta">
+              <span class="creator-name">Curve Media</span>
+              <span class="creator-subs">Documentary</span>
+              <span class="creator-niche">Motion Graphics</span>
+            </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LONG-FORM ==================== -->
+  <section class="section" id="long-form">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Long-Form</div>
+        <h2 class="heading-lg" data-split>Full videos and <em>documentaries</em></h2>
+        <p class="section-sub">Vlogs, explainers and story-driven edits cut around the retention curve.</p>
+      </div>
+      <div class="work-grid work-grid--wide">
+          <figure class="work-card work-card--wide" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="EY2Oz_BBRPQ"
+                    aria-label="Play Is Croatia in Trouble? | World Cup 2026 Vlog">
+              <img src="work/img/yt-EY2Oz_BBRPQ.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Is Croatia in Trouble? | World Cup 2026 Vlog</h3>
+              <p>HRVizak · Travel vlog with motion graphics</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--wide" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="pCbZYe2yoDo"
+                    aria-label="Play I Tried to Code Chess. It Broke Me.">
+              <img src="work/img/yt-pCbZYe2yoDo.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>I Tried to Code Chess. It Broke Me.</h3>
+              <p>commonLuke · Story-driven edit with fast pacing</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--wide" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="bmEtZ7z_G5U"
+                    aria-label="Play Can My Viewers Vibe Code Better Than I Can?">
+              <img src="work/img/yt-bmEtZ7z_G5U.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Can My Viewers Vibe Code Better Than I Can?</h3>
+              <p>uncommonLuke · Long-form challenge edit</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--wide" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="uVXnLMQs4x0"
+                    aria-label="Play Biggest Celebrity Crypto Scams Of All Time">
+              <img src="work/img/yt-uVXnLMQs4x0.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Biggest Celebrity Crypto Scams Of All Time</h3>
+              <p>Motion graphics, animation and storytelling</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--wide" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="Dx8pyPvpEJI"
+                    aria-label="Play MrBeast&#x27;s Journey from ZERO to HERO">
+              <img src="work/img/yt-Dx8pyPvpEJI.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>MrBeast&#x27;s Journey from ZERO to HERO</h3>
+              <p>Motion graphics, animation and storytelling</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--wide" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="vimeo" data-id="1166740503"
+                    aria-label="Play Reality of Money">
+              <img src="work/img/vimeo-1166740503.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Reality of Money</h3>
+              <p>Introduction clip with motion graphics</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--wide" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="vimeo" data-id="1166739507"
+                    aria-label="Play 10 Second Clip from the Client&#x27;s Video">
+              <img src="work/img/vimeo-1166739507.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>10 Second Clip from the Client&#x27;s Video</h3>
+              <p>Gaming content with fast pacing</p>
+            </figcaption>
+          </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SHORT-FORM ==================== -->
+  <section class="section" id="short-form">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Short-Form</div>
+        <h2 class="heading-lg" data-split>Shorts, Reels and <em>TikToks</em></h2>
+        <p class="section-sub">Built to survive the scroll — punchy pacing, burned-in captions and motion that earns the next second.</p>
+      </div>
+      <div class="work-grid work-grid--tall">
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="zOsqCmP2x-0"
+                    aria-label="Play Predicting Belgium&#x27;s 2026 World Cup Lineup">
+              <img src="work/img/yt-zOsqCmP2x-0.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Predicting Belgium&#x27;s 2026 World Cup Lineup</h3>
+              <p>Matchday · Football breakdown for socials</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="-Ce-KLVQUmA"
+                    aria-label="Play Which World Cup Host Will Have The BEST Run?">
+              <img src="work/img/yt--Ce-KLVQUmA.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Which World Cup Host Will Have The BEST Run?</h3>
+              <p>HRVizak · Punchy short with graphics</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="BSRTGrSY-f8"
+                    aria-label="Play What&#x27;s actually gonna happen with AI?">
+              <img src="work/img/yt-BSRTGrSY-f8.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>What&#x27;s actually gonna happen with AI?</h3>
+              <p>Jack Gordon · Science explainer short</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="youtube" data-id="_CQvQNGEYcg"
+                    aria-label="Play Tyla Performed At The WORLD CUP">
+              <img src="work/img/yt-_CQvQNGEYcg.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Tyla Performed At The WORLD CUP</h3>
+              <p>Gold Island Music · Music clip for socials</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="vimeo" data-id="1166747598"
+                    aria-label="Play Marketing Agency Ad">
+              <img src="work/img/vimeo-1166747598.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Marketing Agency Ad</h3>
+              <p>Professional motion graphics and branding</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="vimeo" data-id="1166748259"
+                    aria-label="Play Trending Cat Videos">
+              <img src="work/img/vimeo-1166748259.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Trending Cat Videos</h3>
+              <p>Short-form content built for social</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="file" data-id="work/video/donnarumma.mp4"
+                    aria-label="Play Did PSG Scam Manchester City?">
+              <img src="work/img/short-donnarumma.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Did PSG Scam Manchester City?</h3>
+              <p>Transfer story told in motion graphics</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="file" data-id="work/video/match-forfeit.mp4"
+                    aria-label="Play They Scored 149 Own Goals on Purpose">
+              <img src="work/img/short-match-forfeit.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>They Scored 149 Own Goals on Purpose</h3>
+              <p>Football history, animated end to end</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="file" data-id="work/video/toilet-rush.mp4"
+                    aria-label="Play A World Cup Match Caused a Water Shortage in Tokyo">
+              <img src="work/img/short-toilet-rush.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>A World Cup Match Caused a Water Shortage in Tokyo</h3>
+              <p>Stat-driven explainer built for retention</p>
+            </figcaption>
+          </figure>
+          <figure class="work-card work-card--tall" data-reveal>
+            <button class="work-play" type="button"
+                    data-provider="file" data-id="work/video/intro.mp4"
+                    aria-label="Play Channel Intro">
+              <img src="work/img/short-intro.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="work-play-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+            <figcaption>
+              <h3>Channel Intro</h3>
+              <p>Talking-head open with sound design</p>
+            </figcaption>
+          </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA (dark panel) ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="panel-dark">
+        <div class="join-inner">
+          <h2 class="heading-lg text-on-dark" data-split>Want this for your <em>channel</em>?</h2>
+          <p class="text-on-dark-muted" style="margin-bottom: 2.25rem;">Tell us what you are posting now and where you want it to go. We'll come back with the strategy, the formats and a realistic schedule.</p>
+          <div class="hero-actions">
+            <a href="start-project.html" class="btn btn-light">Start a Project</a>
+            <a href="#" class="btn btn-ghost-light" data-cal-booking>Schedule a Call</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="logo-mark.png?v=2" alt="abaryx" class="logo-icon" width="401" height="132" loading="lazy" decoding="async">
+          </a>
+          <p>Content strategy, scripts and editing for ambitious brands and creators.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Navigation</div>
+          <a href="index.html#about">About</a>
+          <a href="services.html">Services</a>
+          <a href="work.html">Work</a>
+          <a href="products.html">Products</a>
+          <a href="index.html#process">Our Process</a>
+          <a href="index.html#blog">Blog</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Company</div>
+          <a href="index.html#capabilities">Capabilities</a>
+          <a href="index.html#solutions">Why Abaryx</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Stay In The Loop</div>
+          <form class="newsletter-form" id="newsletter-form-footer" style="max-width: 100%; justify-content: flex-start;">
+            <input type="email" class="newsletter-input" placeholder="Your email" required>
+            <button type="submit" class="btn btn-dark btn-sm">Join</button>
+          </form>
+          <p class="newsletter-note" id="newsletter-note-footer">Content and growth insights, monthly.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Abaryx. All rights reserved.</p>
+        <p>Built with precision.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+
+  <!-- Main JS (shared) -->
+  <script src="main.js?v=37" defer></script>

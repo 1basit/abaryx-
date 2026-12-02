@@ -725,6 +725,47 @@
     })();
 
     console.log('[Abaryx] App initialized.');
+
+    // ==========================================
+    // 14. Work page — click-to-play video facades
+    //
+    //     The showcase holds 17 videos. Embedding them directly would pull
+    //     in a YouTube or Vimeo player per card on every page load, which
+    //     would cost more than the rest of the site combined. Instead each
+    //     card ships as a thumbnail and the real player is created only
+    //     when someone presses play.
+    // ==========================================
+    document.querySelectorAll('.work-play').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('is-playing')) return;
+        const provider = btn.getAttribute('data-provider');
+        const id = btn.getAttribute('data-id');
+        if (!provider || !id) return;
+
+        let player;
+        if (provider === 'file') {
+          player = document.createElement('video');
+          player.src = id;
+          player.controls = true;
+          player.autoplay = true;
+          player.playsInline = true;
+        } else {
+          player = document.createElement('iframe');
+          player.src = provider === 'vimeo'
+            ? 'https://player.vimeo.com/video/' + encodeURIComponent(id) + '?autoplay=1'
+            : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+          player.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+          player.allowFullscreen = true;
+          player.loading = 'lazy';
+          player.title = btn.getAttribute('aria-label') || 'Video';
+        }
+
+        const img = btn.querySelector('img');
+        if (img) img.remove();
+        btn.classList.add('is-playing');
+        btn.appendChild(player);
+      });
+    });
   }
 
   // ==========================================
