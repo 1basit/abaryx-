@@ -2596,9 +2596,23 @@ textarea:focus-visible,
 .creator-niche { font-size: 0.75rem; color: var(--muted); }
 
 /* Video grids */
+/* Explicit column counts rather than auto-fill. auto-fill keeps empty tracks
+   at their minimum width, so a 4-card shorts row stopped halfway across the
+   container while the 3-card long-form row above it ran much wider — the two
+   rows never shared a right edge. Fixed counts make every row span the full
+   container and line up with each other. */
 .work-grid { display: grid; gap: 1.25rem; }
-.work-grid--wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-.work-grid--tall { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.work-grid--wide { grid-template-columns: 1fr; }
+.work-grid--tall { grid-template-columns: repeat(2, 1fr); }
+
+@media (min-width: 640px) {
+  .work-grid--wide { grid-template-columns: repeat(2, 1fr); }
+  .work-grid--tall { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1024px) {
+  .work-grid--wide { grid-template-columns: repeat(3, 1fr); }
+  .work-grid--tall { grid-template-columns: repeat(4, 1fr); }
+}
 
 .work-card {
   margin: 0;
@@ -2681,4 +2695,80 @@ textarea:focus-visible,
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Work cards — hover behaviour
+   A grid of still thumbnails reads as dead. These give each card a reaction
+   without touching anything the compositor cannot handle: the image scales,
+   a scrim lifts, the play button grows and a ring expands out of it. All
+   transform/opacity, so hovering across a row costs no layout or paint.
+   ========================================================================== */
+.work-card { cursor: pointer; }
+
+/* The image scales inside the fixed-ratio button, which clips it. */
+.work-play img {
+  transition: transform 0.55s var(--ease-premium), filter 0.35s ease;
+}
+.work-card:hover .work-play img,
+.work-play:focus-visible img {
+  transform: scale(1.07);
+  filter: brightness(1.06);
+}
+
+/* Scrim sits above the image and below the play button: it deepens the
+   contrast behind the icon and lifts away on hover. */
+.work-play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 22, 30, 0) 35%, rgba(11, 22, 30, 0.55) 100%);
+  opacity: 1;
+  transition: opacity 0.35s var(--ease-premium);
+  pointer-events: none;
+}
+.work-card:hover .work-play::after { opacity: 0.45; }
+.work-play.is-playing::after { display: none; }
+
+.work-play-icon { z-index: 2; }
+.work-card:hover .work-play-icon {
+  transform: scale(1.14);
+  background: var(--accent-hover);
+}
+
+/* Ring expanding out of the play button — only while hovered, so nothing
+   animates on an idle page. */
+.work-play-icon::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  transform: scale(0.8);
+}
+.work-card:hover .work-play-icon::before {
+  animation: workPulse 1.8s var(--ease-premium) infinite;
+}
+@keyframes workPulse {
+  0%   { opacity: 0.55; transform: scale(0.82); }
+  70%  { opacity: 0;    transform: scale(1.35); }
+  100% { opacity: 0;    transform: scale(1.35); }
+}
+
+/* The title picks up the accent so the whole card reads as one target. */
+.work-card figcaption h3 { transition: color 0.25s var(--ease-premium); }
+.work-card:hover figcaption h3 { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-play img,
+  .work-card:hover .work-play img { transform: none; filter: none; }
+  .work-card:hover .work-play-icon { transform: none; }
+  .work-card:hover .work-play-icon::before { animation: none; }
+}
+
+/* Touch devices get no hover state, so the resting card should already read
+   as pressable: the scrim stays lighter and the icon sits at full size. */
+@media (hover: none) {
+  .work-play::after { opacity: 0.6; }
 }

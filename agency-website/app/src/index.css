@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  --color-muted-foreground: oklch(0.556 0 0);
+  --color-border: oklch(0.922 0 0);
+  --color-primary: oklch(0.205 0 0);
+}
+
+.dark {
+  --color-background: oklch(0.145 0 0);
+  --color-foreground: oklch(0.985 0 0);
+  --color-muted-foreground: oklch(0.708 0 0);
+  --color-border: oklch(0.269 0 0);
+  --color-primary: oklch(0.985 0 0);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Caption on each fan card — the shorts need a title, the original artwork
+   cards did not. Sits under the image and inherits the card's clipping. */
+.gf-cardcap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 65%);
+  color: #fff;
+  text-align: left;
+  pointer-events: none;
+}
+.gf-cardcap b { font-size: 0.78rem; font-weight: 650; line-height: 1.25; }
+.gf-cardcap span { font-size: 0.68rem; opacity: 0.75; }
+
+/* Wordmark replaces the template's "K." lettering. */
+.gf-logomark img { height: 22px; width: auto; display: block; }
