@@ -34,7 +34,7 @@ import { MorphSVGPlugin } from "gsap/MorphSVGPlugin"
 
 /* ------------------------------------------------------------------ types */
 
-export type MgnScreen = "cover" | "feed" | "detail" | "stats"
+export type MgnScreen = "cover" | "feed" | "detail" | "stats" | "media"
 export type MgnDoodle =
   | "guitar" | "dumbbell" | "music" | "plane" | "coffee" | "camera"
   | "plant" | "book" | "headphones" | "globe" | "cat" | "pencil" | "mountain" | "heart"
@@ -58,6 +58,10 @@ export type MgnProject = {
   images: string[]
   /** Which mock screens the three phones show. */
   screens?: MgnScreen[]
+  /** "phone" (9:19.5, default) or "wide" (16:9) for landscape work. */
+  frame?: "phone" | "wide"
+  /** Per-image captions for "media" screens, parallel to `images`. */
+  captions?: { title: string; meta?: string }[]
   /** The app's own UI colour inside the screens. */
   accent?: string
   /** Sheet colour; defaults alternate night / paper. */
@@ -858,6 +862,12 @@ const CSS = `
 .mgn-phone{position:relative;width:100%;aspect-ratio:9/19.5;container-type:inline-size}
 .mgn-phone-body{position:absolute;inset:0;border-radius:15cqw;background:#121214;padding:3.4cqw;box-shadow:0 0 0 .7cqw #3a3a3f inset,0 40px 70px -30px rgba(0,0,0,.55),0 14px 24px -14px rgba(0,0,0,.4)}
 .mgn-screen{position:relative;width:100%;height:100%;border-radius:12cqw;overflow:hidden;background:#f7f6f3;color:#18181a;font-family:var(--mgn-body);font-weight:400;line-height:1.2;isolation:isolate}
+/* Landscape frame for 16:9 work. Cropping a YouTube thumbnail into a 9:16
+   phone throws most of the frame away, so long-form gets its own shape. */
+.mgn-phone[data-frame="wide"]{aspect-ratio:16/9.6}
+.mgn-phone[data-frame="wide"] .mgn-phone-body{border-radius:3.2cqw;padding:1.1cqw}
+.mgn-phone[data-frame="wide"] .mgn-screen{border-radius:2.4cqw}
+.mgn-screen-media .mgn-status{display:none}
 .mgn-island{position:absolute;left:50%;top:2.6cqw;width:28cqw;height:8cqw;border-radius:99px;background:#0b0b0c;transform:translateX(-50%);z-index:5}
 .mgn-status{position:absolute;left:0;right:0;top:0;height:13cqw;display:flex;justify-content:space-between;align-items:center;padding:1cqw 9cqw 0;font-size:4.2cqw;font-weight:600;z-index:4}
 .mgn-status i{display:flex;gap:1.4cqw;align-items:center}
@@ -1277,6 +1287,22 @@ function Screen({ kind, p, shift }: { kind: MgnScreen; p: MgnProject; shift: num
   const im = (k: number) => photo(p.images[(shift + k) % n] || "", 520)
   const abs = { position: "absolute" } as React.CSSProperties
 
+  // Each frame names the video it is actually showing, not the project.
+  const capList = p.captions || []
+  const cap0 = capList.length ? capList[shift % capList.length] : { title: p.name, meta: p.tagline || p.kind }
+
+  if (kind === "media")
+    return (
+      <div className="mgn-screen mgn-screen-media">
+        <Pic src={im(0)} />
+        <div style={{ ...abs, inset: 0, background: "linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.72) 100%)" }} />
+        <div style={{ ...abs, left: "7cqw", right: "7cqw", bottom: "6cqw", color: "#fff" }}>
+          <div style={{ fontSize: "4.6cqw", fontWeight: 650, lineHeight: 1.25 }}>{cap0.title}</div>
+          {cap0.meta && <div style={{ fontSize: "3.8cqw", opacity: 0.8, marginTop: "1.4cqw" }}>{cap0.meta}</div>}
+        </div>
+      </div>
+    )
+
   if (kind === "cover")
     return (
       <div className="mgn-screen">
@@ -1425,10 +1451,10 @@ function Screen({ kind, p, shift }: { kind: MgnScreen; p: MgnProject; shift: num
 
 function Phone({ p, kind, shift = 0 }: { p: MgnProject; kind: MgnScreen; shift?: number }) {
   return (
-    <div className="mgn-phone" role="img" aria-label={p.name + " — " + kind + " screen"}>
+    <div className="mgn-phone" data-frame={p.frame || "phone"} role="img" aria-label={p.name + " — " + kind}>
       <div className="mgn-phone-body">
         <Screen kind={kind} p={p} shift={shift} />
-        <span className="mgn-island" />
+        {(p.frame || "phone") === "phone" && <span className="mgn-island" />}
       </div>
     </div>
   )

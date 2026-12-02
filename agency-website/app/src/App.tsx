@@ -63,75 +63,76 @@ export default function App() {
       ]}
       booksNote="three rules we edit by"
       /* ---- The Work ---- */
-      projectsNote="a few we are proudest of"
+      projectsNote="three things we make"
       projects={[
         {
-          name: "HRVizak",
-          tagline: "Football, told in motion.",
-          kind: "Football & Sports · 316K+ subscribers",
+          name: "Long-Form",
+          tagline: "Vlogs, explainers, podcasts.",
+          kind: "YouTube & podcast editing",
           year: "2026",
           summary:
-            "Travel vlogs and match breakdowns built around [a hook in the first three seconds], with motion graphics carrying the stats so the edit *never stops to explain itself*.",
-          challenge: "Make a stat-heavy football breakdown survive the scroll.",
+            "Full videos cut around [the retention curve] — dead air tightened, chapters shaped, B-roll and graphics carrying the parts talking cannot. The ones that work *earn the next video*, not just this one.",
+          challenge: "Hold a viewer past the ten-minute mark.",
           stats: [
-            { value: 316, suffix: "K+", label: "subscribers" },
             { value: 62, suffix: "%", label: "average retention" },
-          ],
-          images: [S + "yt--Ce-KLVQUmA.webp", S + "yt-EY2Oz_BBRPQ.webp", S + "short-match-forfeit.webp"],
-          screens: ["stats", "cover", "detail"],
-          accent: "#e0680e",
-          tag: "long + short",
-        },
-        {
-          name: "commonLuke",
-          tagline: "Code, with a story.",
-          kind: "Coding & Tech · 57K+ subscribers",
-          year: "2026",
-          summary:
-            "Long-form challenge edits where the pacing does the work. We tighten dead air, cut to the next beat early, and let [the frustration land] before the payoff does.",
-          challenge: "Hold a non-technical audience through a coding video.",
-          stats: [
-            { value: 57, suffix: "K+", label: "subscribers" },
             { value: 24, suffix: "h", label: "turnaround" },
           ],
-          images: [S + "yt-pCbZYe2yoDo.webp", S + "yt-bmEtZ7z_G5U.webp", S + "short-intro.webp"],
-          screens: ["cover", "detail", "feed"],
-          accent: "#112532",
-          tag: "long-form",
-        },
-        {
-          name: "Matchday",
-          tagline: "Shorts that settle arguments.",
-          kind: "Football · 64K+ subscribers",
-          year: "2026",
-          summary:
-            "Squad predictions and transfer stories as pure short-form. Every frame is *burned-in captions and movement*, because the feed gives you [no second chance].",
-          challenge: "Fit a full argument into forty seconds.",
-          stats: [
-            { value: 64, suffix: "K+", label: "subscribers" },
-            { value: 200, suffix: "+", label: "videos delivered" },
+          images: [S + "yt-EY2Oz_BBRPQ.webp", S + "yt-pCbZYe2yoDo.webp", S + "yt-bmEtZ7z_G5U.webp"],
+          captions: [
+            { title: "Is Croatia in Trouble?", meta: "HRVizak \u00b7 World Cup vlog" },
+            { title: "I Tried to Code Chess", meta: "commonLuke \u00b7 story-driven edit" },
+            { title: "Can My Viewers Vibe Code?", meta: "uncommonLuke \u00b7 challenge edit" },
           ],
-          images: [S + "yt-zOsqCmP2x-0.webp", S + "short-donnarumma.webp", S + "short-toilet-rush.webp"],
-          screens: ["feed", "cover", "detail"],
-          accent: "#1f6f6b",
-          tag: "short-form",
+          screens: ["media", "media", "media"],
+          frame: "wide",
+          accent: "#e0680e",
+          tag: "16:9",
         },
         {
-          name: "Gold Island Music",
-          tagline: "Music clips that travel.",
-          kind: "Music · 165K+ subscribers",
+          name: "Short-Form",
+          tagline: "Reels, Shorts, TikToks.",
+          kind: "Vertical editing for the feed",
           year: "2026",
           summary:
-            "Performance clips cut for socials, where the edit has to *get out of the music's way* while still giving the feed [something to stop on].",
-          challenge: "Cut to the beat without burying the artist.",
+            "Cut for the scroll: a hook inside three seconds, burned-in captions, and movement on every beat. The feed gives you [no second chance], so the first frame does the selling.",
+          challenge: "Fit a whole argument into forty seconds.",
           stats: [
-            { value: 165, suffix: "K+", label: "subscribers" },
+            { value: 200, suffix: "+", label: "videos delivered" },
+            { value: 30, suffix: "+", label: "creators" },
+          ],
+          images: [S + "yt-zOsqCmP2x-0.webp", S + "yt-_CQvQNGEYcg.webp", S + "short-joe-rogan.webp"],
+          captions: [
+            { title: "Predicting Belgium's XI", meta: "Matchday \u00b7 football short" },
+            { title: "Tyla at the World Cup", meta: "Gold Island Music" },
+            { title: "Joe Rogan on Food", meta: "podcast clip" },
+          ],
+          screens: ["media", "media", "media"],
+          frame: "phone",
+          accent: "#112532",
+          tag: "9:16",
+        },
+        {
+          name: "Illustration",
+          tagline: "Stories drawn, not filmed.",
+          kind: "Motion graphics & animation",
+          year: "2026",
+          summary:
+            "When there is no footage, we draw it. Transfer sagas, football history and stat-heavy explainers animated end to end, where *the graphics are the story* rather than decoration.",
+          challenge: "Explain a number without losing the room.",
+          stats: [
+            { value: 18, suffix: "min", label: "longest animated edit" },
             { value: 4, label: "platforms per cut" },
           ],
-          images: [S + "yt-_CQvQNGEYcg.webp", S + "short-joe-rogan.webp", S + "yt-BSRTGrSY-f8.webp"],
-          screens: ["cover", "feed", "stats"],
+          images: [S + "short-donnarumma.webp", S + "short-match-forfeit.webp", S + "short-toilet-rush.webp"],
+          captions: [
+            { title: "Did PSG Scam Man City?", meta: "transfer story, animated" },
+            { title: "149 Own Goals on Purpose", meta: "football history" },
+            { title: "The Match That Drained Tokyo", meta: "stat explainer" },
+          ],
+          screens: ["media", "media", "media"],
+          frame: "phone",
           accent: "#8a5a2b",
-          tag: "music",
+          tag: "animated",
         },
       ]}
       /* ---- Fun facts ---- */
