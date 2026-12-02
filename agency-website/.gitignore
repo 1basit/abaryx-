@@ -33,3 +33,9 @@ dist-ssr
 _masters/
 app/node_modules/
 dist/
+app/public/*.html
+app/public/styles.css
+app/public/main.js
+app/public/start-project.js
+app/public/sitemap.xml
+app/public/vendor/
