@@ -39,17 +39,20 @@ export default function App() {
       ]}
       /* ---- Services (template's "skills" sheet) ---- */
       tools={[
+        /* Adobe's own icons are initials on a coloured tile, so Pr/Ae/Ai stay
+           as marks and already read as the real thing. The rest use the
+           supplied logos. */
         { name: "Premiere Pro", mark: "Pr", bg: "#2a1a4a", fg: "#eea4fa", note: "where most long-form lives" },
         { name: "After Effects", mark: "Ae", bg: "#1a1a3a", fg: "#9a9aff", note: "motion graphics and titles" },
-        { name: "DaVinci Resolve", mark: "Dv", bg: "#1f1f24", fg: "#f4b044", note: "grading and finishing" },
-        { name: "CapCut", mark: "Cc", bg: "#111317", fg: "#ffffff", note: "fast turnarounds on shorts" },
-        { name: "Photoshop", mark: "Ps", bg: "#001e36", fg: "#31a8ff", note: "thumbnails and key art" },
         { name: "Illustrator", mark: "Ai", bg: "#330000", fg: "#ff9a00", note: "logos and vector graphics" },
-        { name: "Canva", mark: "Cv", bg: "#00c4cc", fg: "#ffffff", note: "quick templates your team can edit" },
+        { name: "Photoshop", mark: "/tools/photoshop.webp", bg: "#001e36", fg: "#31a8ff", note: "thumbnails and key art" },
+        { name: "DaVinci Resolve", mark: "/tools/davinci.webp", bg: "#ffffff", fg: "#1f1f24", note: "grading and finishing" },
+        { name: "CapCut", mark: "/tools/capcut.webp", bg: "#ffffff", fg: "#111317", note: "fast turnarounds on shorts" },
+        { name: "Canva", mark: "/tools/canva.webp", bg: "#00c4cc", fg: "#ffffff", note: "templates your team can edit" },
         { name: "Figma", mark: "figma", bg: "#1e1e1e", fg: "#ffffff", note: "brand kits and layout" },
-        { name: "Notion", mark: "N", bg: "#ffffff", fg: "#111111", note: "calendars, briefs and scripts" },
-        { name: "Slack", mark: "Sl", bg: "#4a154b", fg: "#ffffff", note: "where you reach us day to day" },
-        { name: "Frame.io", mark: "Fr", bg: "#1b1b1f", fg: "#5b53ff", note: "reviews with timestamped notes" },
+        { name: "Notion", mark: "/tools/notion.webp", bg: "#ffffff", fg: "#111111", note: "calendars, briefs and scripts" },
+        { name: "Slack", mark: "/tools/slack.webp", bg: "#ffffff", fg: "#4a154b", note: "where you reach us day to day" },
+        { name: "Frame.io", mark: "/tools/frameio.webp", bg: "#5b53ff", fg: "#ffffff", note: "reviews with timestamped notes" },
       ]}
       toolNote="hover a tool"
       skillsIntro="What a retainer actually covers."

@@ -838,6 +838,7 @@ const CSS = `
 .mgn-tools{position:relative;display:flex;flex-wrap:wrap;gap:clamp(10px,1.2cqi,16px);margin-top:clamp(26px,3cqi,44px);padding:14px 18px;width:max-content;max-width:100%}
 .mgn-tool{position:relative;width:clamp(48px,4.6cqi,64px);aspect-ratio:1;border-radius:24%;display:grid;place-items:center;font-weight:600;font-size:clamp(16px,1.6cqi,22px);letter-spacing:-.02em;box-shadow:0 10px 22px -14px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.9,.2,1.3);font-family:var(--mgn-body)}
 .mgn-tool:hover,.mgn-tool:focus-visible,.mgn-tool[data-on=true]{transform:translateY(-8px) rotate(-6deg) scale(1.08)}
+.mgn-tool-logo{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .mgn-tool-note{min-height:2.2em;margin-top:6px;font-size:clamp(20px,2cqi,28px);padding-left:18px}
 .mgn-books{position:relative;justify-self:center;width:min(100%,360px)}
 .mgn-books>svg{display:block;width:100%;height:auto;overflow:visible}
@@ -1821,7 +1822,7 @@ function Skills({ info, tools, toolNote, intro, skills, books, booksNote }: {
                   onBlur={() => setOn(-1)}
                   onClick={() => setOn(i)}
                 >
-                  {t.mark === "figma" ? <FigmaMark /> : t.mark}
+                  {t.mark === "figma" ? <FigmaMark /> : /^[./]/.test(t.mark) ? <img className="mgn-tool-logo" src={t.mark} alt="" width={160} height={160} loading="lazy" decoding="async" /> : t.mark}
                 </button>
               ))}
               <PenMark kind="oval" seed={13} padX={6} padY={6} />
