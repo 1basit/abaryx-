@@ -196,7 +196,7 @@ async function handleProjectInquiry(request, env) {
       }),
       ...confirmationRecipients.map((to) => sendEmail(env, {
         to,
-        subject: 'We received your project inquiry — Abaryx Solutions',
+        subject: 'We received your enquiry — Abaryx',
         html: clientEmailHtml(body)
       }))
     ]);
